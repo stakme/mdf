@@ -272,6 +272,18 @@ export default defineConfig({
 
 	it("applies schema overrides from a local config file", async () => {
 		const tempDir = await setupWorkspace({
+			config: `import { defineConfig, z } from "@stakme/mdf/config";
+
+export default defineConfig({
+        schema: z.object({
+                title: z.string(),
+                description: z.string(),
+                author: z.string(),
+                created_at: z.string().datetime().default(() => new Date().toISOString()),
+                updated_at: z.string().datetime().default(() => new Date().toISOString()),
+                tags: z.array(z.string()).default(() => []),
+        }).refine(() => true),
+});`,
 			localConfig: `import { defineConfig, defineSchema, z } from "@stakme/mdf/config";
 
 export default defineConfig({
