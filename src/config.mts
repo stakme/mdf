@@ -442,7 +442,13 @@ function mergeSchemas(
 		baseSchema instanceof z.ZodObject &&
 		overrideSchema instanceof z.ZodObject
 	) {
-		return baseSchema.merge(overrideSchema);
+		const merged = baseSchema.safeExtend(overrideSchema.shape);
+		const overrideChecks = (overrideSchema.def.checks ?? []) as Parameters<
+			z.ZodTypeAny["check"]
+		>;
+		return overrideChecks.length > 0
+			? (merged as z.ZodTypeAny).check(...overrideChecks)
+			: merged;
 	}
 
 	if (!(overrideSchema instanceof z.ZodObject)) {
@@ -868,7 +874,7 @@ function normalizeVisibleFields(
 }
 
 function normalizeSchemaResolver<
-	TResolver extends (...args: readonly unknown[]) => unknown,
+	TResolver extends (...args: never[]) => unknown,
 >(
 	value: unknown,
 	optionName: string,

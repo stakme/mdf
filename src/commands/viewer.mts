@@ -513,7 +513,7 @@ export async function createViewerApp(
 
 	const handleDocumentRequest = (c: Context) => {
 		const context = getContext();
-		const document = context.documentMap.get(c.req.param("id"));
+		const document = context.documentMap.get(c.req.param("id") ?? "");
 		if (!document) {
 			return c.json({ error: "Not Found" }, 404);
 		}
@@ -528,7 +528,7 @@ export async function createViewerApp(
 		const context = getContext();
 		const document = resolveDocumentByIdentifier(
 			context,
-			c.req.param("identifier"),
+			c.req.param("identifier") ?? null,
 		);
 		if (!document) {
 			return c.json({ error: "Not Found" }, 404);
@@ -557,7 +557,7 @@ export async function createViewerApp(
 
 	const handleFrontMatterFieldRequest = (c: Context) => {
 		const context = getContext();
-		const fieldName = c.req.param("field");
+		const fieldName = c.req.param("field") ?? "";
 		const field = context.frontMatterIndex.fieldMap.get(fieldName);
 		if (!field) {
 			return c.json({ error: "Not Found" }, 404);
@@ -571,8 +571,8 @@ export async function createViewerApp(
 
 	const handleFrontMatterValueRequest = (c: Context) => {
 		const context = getContext();
-		const fieldName = c.req.param("field");
-		const valueKey = c.req.param("value");
+		const fieldName = c.req.param("field") ?? "";
+		const valueKey = c.req.param("value") ?? "";
 		const field = context.frontMatterIndex.fieldMap.get(fieldName);
 		const valueEntry = field?.valueMap.get(valueKey);
 		if (!field || !valueEntry) {
@@ -595,7 +595,7 @@ export async function createViewerApp(
 		const context = getContext();
 		const document = resolveDocumentByIdentifier(
 			context,
-			c.req.param("identifier"),
+			c.req.param("identifier") ?? null,
 		);
 		if (!document) {
 			return c.json({ error: "Not Found" }, 404);
