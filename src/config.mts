@@ -868,7 +868,7 @@ function normalizeVisibleFields(
 }
 
 function normalizeSchemaResolver<
-	TResolver extends (...args: readonly unknown[]) => unknown,
+	TResolver extends (...args: never[]) => unknown,
 >(
 	value: unknown,
 	optionName: string,
